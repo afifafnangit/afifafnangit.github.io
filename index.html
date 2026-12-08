@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OmniShop Secure Programming e-Portfolio | TTTN3133</title>
+<style>
+:root{--bg:#f3f6fa;--card:#fff;--ink:#13213a;--mute:#52617a;--line:#d7dfeb;--brand:#2447c6;--risk:#b4232f;--fix:#0f7a52}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0f1626;--card:#182238;--ink:#e8edf7;--mute:#a7b4cc;--line:#2c3a57;--brand:#8ea6ff;--risk:#ff8d95;--fix:#5fd3a6}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:4.5rem}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;font:16px/1.65 "Segoe UI",system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+nav{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;justify-content:center;gap:.25rem 1.5rem;padding:.8rem}
+nav a{color:var(--ink);text-decoration:none;font-weight:600}
+nav a:hover{color:var(--brand)}
+header,section,footer{max-width:68rem;margin:auto;padding:3rem 1.25rem}
+h1{font-size:clamp(2rem,5vw,3.4rem);line-height:1.12;margin:0 0 1rem;max-width:20ch}
+h2{font-size:1.8rem;margin:0 0 1.25rem}
+h3{margin:0;font-size:1.15rem}
+p{max-width:70ch}
+.mute{color:var(--mute)}
+.grid{display:grid;gap:1.25rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,20rem),1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:1.25rem}
+.card p{margin:.6rem 0}
+.risk{border-left:4px solid var(--risk);padding-left:.75rem}
+.fix{border-left:4px solid var(--fix);padding-left:.75rem}
+.video{aspect-ratio:16/9;display:grid;place-items:center;border:2px dashed var(--line);border-radius:8px;color:var(--mute);margin:1rem 0;overflow:hidden;text-align:center}
+.video iframe{width:100%;height:100%;border:0}
+.video:has(iframe){border:0}
+.btn{display:inline-block;background:var(--brand);color:var(--card);padding:.6rem 1.1rem;border-radius:6px;text-decoration:none;font-weight:600}
+a{color:var(--brand)}
+ul.tags{display:flex;flex-wrap:wrap;gap:.5rem;padding:0;list-style:none}
+ul.tags li{background:var(--card);border:1px solid var(--line);border-radius:99px;padding:.3rem .9rem}
+footer{border-top:1px solid var(--line);color:var(--mute);font-size:.9rem}
+</style>
+</head>
+<body>
+<nav aria-label="Main">
+<a href="#home">Home</a><a href="#labs">Labs</a><a href="#projects">Projects</a><a href="#reflection">Reflection</a><a href="#skills">Skills</a><a href="#resources">Resources</a>
+</nav>
+
+<header id="home">
+<h1>Securing OmniShop, one flaw at a time</h1>
+<p>OmniShop is a multi-merchant online marketplace where single-page applications connect to microservices for order processing and avatar management. Our project examines six exploitable flaws in this platform and refactors the code to mitigate each one.</p>
+<p class="mute">TTTN3133 Secure Programming, Semester I 2026/2027<br>
+Programme: Computer Science (Network Technology)<br>
+Instructor: Ts. Dr. Nur Hanis Sabrina Suhaimi</p>
+<div class="grid">
+<article class="card"><h3>Ahmad Syamim bin Hamdan</h3><p>Matric: [MATRIC NO]<br>Role: Security Architect<br>Contribution: 25%</p></article>
+<article class="card"><h3>Muhammad Sadiq bin Rumaizi</h3><p>Matric: [MATRIC NO]<br>Role: Web &amp; Database Auditor<br>Contribution: 25%</p></article>
+<article class="card"><h3>Muhammad Afif Afnan bin Mohd Zailani</h3><p>Matric: A210602<br>Role: Systems &amp; Ops Engineer<br>Contribution: 25%</p></article>
+<article class="card"><h3>Mohd Fazlan bin Pumpunga</h3><p>Matric: [MATRIC NO]<br>Role: API &amp; Crypto Specialist<br>Contribution: 25%</p></article>
+</div>
+</header>
+
+<section id="labs">
+<h2>Vulnerability labs</h2>
+<div class="grid">
+
+<article class="card">
+<h3>Case 1: DOM-based XSS</h3>
+<p class="risk">The product page writes <code>location.hash</code> into <code>innerHTML</code>, so a crafted link runs script in the victim’s browser.</p>
+<p class="fix">Render with <code>textContent</code>, sanitise any permitted HTML with DOMPurify and add a Content Security Policy.</p>
+<div class="video" data-title="Case 1 demo: DOM-based XSS" data-yt="">Video coming soon</div>
+<p><strong>Reflection:</strong> This case showed us that XSS can happen entirely in the browser, without the server ever seeing the payload. We learned to treat every URL value as untrusted and to choose safe DOM methods by default.</p>
+</article>
+
+<article class="card">
+<h3>Case 2: IDOR on invoices</h3>
+<p class="risk"><code>/api/orders/{order_id}/pdf</code> returns any invoice without checking who placed the order.</p>
+<p class="fix">Check ownership on the server for every request, using the user ID from the session.</p>
+<div class="video" data-title="Case 2 demo: IDOR on invoices" data-yt="">Video coming soon</div>
+<p><strong>Reflection:</strong> Logging in proves who a user is, not what they may access. Complete mediation means authorisation is checked on every object, every time.</p>
+</article>
+
+<article class="card">
+<h3>Case 3: Avatar upload web shell</h3>
+<p class="risk">Only the client checks the file extension, and uploads land in a public web folder.</p>
+<p class="fix">Verify magic numbers on the server, re-encode the image, assign a random filename and store it outside the web root.</p>
+<div class="video" data-title="Case 3 demo: secure avatar upload" data-yt="">Video coming soon</div>
+<p><strong>Reflection:</strong> Client-side validation helps users but does not stop attackers. We learned that a secure upload pipeline needs several independent layers of defence.</p>
+</article>
+
+<article class="card">
+<h3>Case 4: Permissive CORS</h3>
+<p class="risk">The merchant API trusts any origin while allowing credentials, exposing sales data and tokens to other sites.</p>
+<p class="fix">Allow only an exact list of trusted origins and never reflect the request origin unchecked.</p>
+<div class="video" data-title="Case 4 demo: CORS hardening" data-yt="">Video coming soon</div>
+<p><strong>Reflection:</strong> CORS relaxes the browser’s same-origin protection, so each allowed origin is a trust decision. It is also not a replacement for authentication or CSRF protection.</p>
+</article>
+
+<article class="card">
+<h3>Case 5: SQL injection in ORDER BY</h3>
+<p class="risk">The <code>sort</code> parameter is joined directly into SQL, which allows blind data extraction.</p>
+<p class="fix">Map user choices to a fixed whitelist of column names and sort directions.</p>
+<div class="video" data-title="Case 5 demo: SQL injection fix" data-yt="">Video coming soon</div>
+<p><strong>Reflection:</strong> Prepared statements protect values but cannot bind column names. This taught us to understand the limits of a defence before relying on it.</p>
+</article>
+
+<article class="card">
+<h3>Case 6: CSRF on payout settings</h3>
+<p class="risk">A hidden form on another site can change a merchant’s bank account using their session cookie.</p>
+<p class="fix">Require an anti-CSRF token, set <code>SameSite=Strict</code>, <code>Secure</code> and <code>HttpOnly</code> cookies, and re-authenticate for payout changes.</p>
+<div class="video" data-title="Case 6 demo: CSRF protection" data-yt="">Video coming soon</div>
+<p><strong>Reflection:</strong> Browsers attach cookies automatically, so a valid session does not prove the user intended the action. High-value actions deserve extra confirmation.</p>
+</article>
+</div>
+</section>
+
+<section id="projects">
+<h2>Project</h2>
+<article class="card">
+<h3>OmniShop Cloud E-Commerce &amp; Merchant Microservice API</h3>
+<p><strong>Problem statement:</strong> OmniShop’s weak input handling, access control, file upload and session defences let attackers steal customer data, run malicious code and redirect merchant payouts.</p>
+<div class="video" data-title="OmniShop project presentation" data-yt="">Project video coming soon</div>
+<p><strong>Reflection:</strong> Working on one connected platform showed us how separate weaknesses can add up to serious business harm. Comparing each exploit with its fix helped us justify our design choices.</p>
+<a class="btn" id="repo" href="https://github.com/YOUR-USERNAME/YOUR-REPO" target="_blank" rel="noopener">View on GitHub</a>
+</article>
+</section>
+
+<section id="reflection">
+<h2>Reflection and learning journey</h2>
+<p>This project moved us from writing code that works to writing code that holds up against misuse. By studying each attack before fixing it, we understood why input validation, access control and secure defaults matter. Dividing the work by security role also taught us to review each other’s fixes and explain our decisions clearly.</p>
+</section>
+
+<section id="skills">
+<h2>Skills and tech stack</h2>
+<ul class="tags">
+<li>Threat modelling (STRIDE)</li><li>Data flow diagrams</li><li>XSS prevention</li><li>Access control</li><li>Secure file upload</li><li>CORS configuration</li><li>SQL injection prevention</li><li>CSRF protection</li><li>Git and GitHub</li>
+</ul>
+</section>
+
+<section id="resources">
+<h2>Resources</h2>
+<ul>
+<li><a href="https://owasp.org/www-project-top-ten/" target="_blank" rel="noopener">OWASP Top 10</a></li>
+<li><a href="https://cheatsheetseries.owasp.org/" target="_blank" rel="noopener">OWASP Cheat Sheet Series</a></li>
+<li><a href="https://developer.mozilla.org/en-US/docs/Web/Security" target="_blank" rel="noopener">MDN Web Security</a></li>
+<li>TTTN3133 group project case studies (Case Study 6)</li>
+</ul>
+<p><strong>AI acknowledgement:</strong> Claude (Anthropic) was used to help generate this web page and draft its text. The group is responsible for reviewing and verifying the content.</p>
+</section>
+
+<footer>
+Ahmad Syamim bin Hamdan ([MATRIC NO]), Muhammad Sadiq bin Rumaizi ([MATRIC NO]), Muhammad Afif Afnan bin Mohd Zailani (A210602), Mohd Fazlan bin Pumpunga ([MATRIC NO])<br>
+© 2026
+</footer>
+
+<script>
+// Paste each YouTube link into data-yt="" above (watch, youtu.be or embed links all work).
+document.querySelectorAll('.video').forEach(function (box) {
+  var m = box.dataset.yt.match(/(?:v=|youtu\.be\/|embed\/|shorts\/)([\w-]{11})/);
+  if (!m) return;
+  var f = document.createElement('iframe');
+  f.src = 'https://www.youtube.com/embed/' + m[1];
+  f.title = box.dataset.title;
+  f.allow = 'accelerometer; encrypted-media; gyroscope; picture-in-picture';
+  f.allowFullscreen = true;
+  f.referrerPolicy = 'strict-origin-when-cross-origin';
+  box.replaceChildren(f);
+});
+</script>
+</body>
+</html>
