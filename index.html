@@ -62,7 +62,7 @@ Instructor: Ts. Dr. Nur Hanis Sabrina Suhaimi</p>
 <h3>Case 1: DOM-based XSS</h3>
 <p class="risk">The product page writes <code>location.hash</code> into <code>innerHTML</code>, so a crafted link runs script in the victim’s browser.</p>
 <p class="fix">Render with <code>textContent</code>, sanitise any permitted HTML with DOMPurify and add a Content Security Policy.</p>
-<div class="video" data-title="Case 1 demo: DOM-based XSS" data-yt="">Video coming soon</div>
+<div class="video" data-title="Case 1 demo: DOM-based XSS" data-yt="https://youtu.be/qJm8QsOdSFI">Video coming soon</div>
 <p><strong>Reflection:</strong> This case showed us that XSS can happen entirely in the browser, without the server ever seeing the payload. We learned to treat every URL value as untrusted and to choose safe DOM methods by default.</p>
 </article>
 
