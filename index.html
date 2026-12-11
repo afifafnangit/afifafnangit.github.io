@@ -70,7 +70,7 @@ Instructor: Ts. Dr. Nur Hanis Sabrina Suhaimi</p>
 <h3>Case 2: IDOR on invoices</h3>
 <p class="risk"><code>/api/orders/{order_id}/pdf</code> returns any invoice without checking who placed the order.</p>
 <p class="fix">Check ownership on the server for every request, using the user ID from the session.</p>
-<div class="video" data-title="Case 2 demo: IDOR on invoices" data-yt="">Video coming soon</div>
+<div class="video" data-title="Case 2 demo: IDOR on invoices" data-yt="https://youtu.be/RdsCjG7uaoY?feature=shared">Video coming soon</div>
 <p><strong>Reflection:</strong> Logging in proves who a user is, not what they may access. Complete mediation means authorisation is checked on every object, every time.</p>
 </article>
 
@@ -94,7 +94,7 @@ Instructor: Ts. Dr. Nur Hanis Sabrina Suhaimi</p>
 <h3>Case 5: SQL injection in ORDER BY</h3>
 <p class="risk">The <code>sort</code> parameter is joined directly into SQL, which allows blind data extraction.</p>
 <p class="fix">Map user choices to a fixed whitelist of column names and sort directions.</p>
-<div class="video" data-title="Case 5 demo: SQL injection fix" data-yt="">Video coming soon</div>
+<div class="video" data-title="Case 5 demo: SQL injection fix" data-yt="https://youtu.be/7qgkNR3edk8">Video coming soon</div>
 <p><strong>Reflection:</strong> Prepared statements protect values but cannot bind column names. This taught us to understand the limits of a defence before relying on it.</p>
 </article>
 
